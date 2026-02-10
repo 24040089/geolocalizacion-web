@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Geolocalización Profesional</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+
+<header class="hero">
+    <h1>🌍 Geolocalización Web</h1>
+    <p>Sistema profesional de ubicación en tiempo real</p>
+</header>
+
+<nav class="menu">
+    <a href="#geo">Geolocalización</a>
+    <a href="#tipos">Tipos</a>
+    <a href="#apps">Apps</a>
+    <a href="#api">API</a>
+    <a href="#mapa">Mapa</a>
+</nav>
+
+<main>
+
+<section id="geo" class="glass">
+    <h2>¿Qué es la geolocalización?</h2>
+    <p>
+        La geolocalización permite identificar la posición geográfica de un usuario
+        mediante coordenadas (latitud y longitud), usando tecnologías como GPS,
+        redes móviles y Wi-Fi.
+    </p>
+</section>
+
+<section id="tipos" class="glass">
+    <h2>Tipos de geolocalización más utilizados</h2>
+    <div class="grid">
+        <div class="card">📡 GPS</div>
+        <div class="card">📶 Wi-Fi</div>
+        <div class="card">📱 Red Móvil</div>
+        <div class="card">🌐 IP</div>
+        <div class="card">🛰️ Satélite</div>
+    </div>
+</section>
+
+<section id="apps" class="glass">
+    <h2>Aplicaciones que usan geolocalización</h2>
+    <ul>
+        <li>Google Maps</li>
+        <li>Uber</li>
+        <li>Instagram</li>
+        <li>WhatsApp</li>
+        <li>Facebook</li>
+    </ul>
+</section>
+
+<section id="api" class="glass">
+    <h2>¿Qué es una API?</h2>
+    <p>
+        Una API es una interfaz que permite la comunicación entre aplicaciones,
+        facilitando el intercambio de datos y funciones.
+    </p>
+
+    <h3>¿Cómo se genera una clave API?</h3>
+    <p>
+        Se obtiene creando una cuenta en la plataforma del proveedor,
+        registrando un proyecto y generando una clave de acceso.
+    </p>
+</section>
+
+<section class="glass">
+    <h2>Tipos de Ubicación</h2>
+    <div class="grid">
+        <div class="card">📍 Ubicación Exacta</div>
+        <div class="card">📌 Ubicación Aproximada</div>
+        <div class="card">🧭 Ubicación por IP</div>
+    </div>
+</section>
+
+<section id="mapa" class="glass">
+    <h2>Ubicación en Tiempo Real</h2>
+
+    <button onclick="iniciarUbicacion()">Activar geolocalización</button>
+
+    <div class="datos">
+        <p><strong>Latitud:</strong> <span id="lat">---</span></p>
+        <p><strong>Longitud:</strong> <span id="lon">---</span></p>
+    </div>
+
+    <div id="map"></div>
+</section>
+
+</main>
+
+<footer>
+    <p>Proyecto académico | Geolocalización Web © 2026</p>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+let map, marker;
+
+function iniciarUbicacion() {
+    if (!navigator.geolocation) {
+        alert("Geolocalización no soportada");
+        return;
+    }
+
+    navigator.geolocation.watchPosition(posicionOk, posicionError);
+}
+
+function posicionOk(pos) {
+    const lat = pos.coords.latitude;
+    const lon = pos.coords.longitude;
+
+    document.getElementById("lat").textContent = lat.toFixed(6);
+    document.getElementById("lon").textContent = lon.toFixed(6);
+
+    if (!map) {
+        map = L.map('map').setView([lat, lon], 16);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
+
+        marker = L.marker([lat, lon]).addTo(map)
+            .bindPopup("📍 Ubicación actual")
+            .openPopup();
+    } else {
+        marker.setLatLng([lat, lon]);
+        map.setView([lat, lon]);
+    }
+}
+
+function posicionError() {
+    alert("No se pudo obtener la ubicación");
+}
+</script>
+
+</body>
+</html>
